@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAPPY BIRTHDAY RORITY💗 | Ahla Qarar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', 'Cairo', sans-serif;
+      color: #fff;
+      background: #12060a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .bg-blur {
+      position: fixed;
+      inset: -40px;
+      background-image: url('https://i.ytimg.com/vi/hBmaUbcP3q0/maxresdefault.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(30px) brightness(0.42) saturate(1.35);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(244, 63, 94, 0.25), rgba(12, 4, 8, 0.88));
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* شاشة القفل بالباسورد */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(14, 5, 9, 0.92);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .lock-box {
+      width: 100%;
+      max-width: 345px;
+      background: rgba(28, 14, 20, 0.85);
+      border: 1px solid rgba(253, 164, 175, 0.3);
+      border-radius: 30px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(244, 63, 94, 0.18);
+    }
+    .lock-icon { font-size: 36px; margin-bottom: 10px; }
+    .lock-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fecdd3;
+      margin-bottom: 6px;
+    }
+    .lock-sub {
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 18px;
+    }
+    .pass-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      text-align: center;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      outline: none;
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+    .pass-input:focus {
+      border-color: #fb7185;
+      box-shadow: 0 0 15px rgba(251, 113, 133, 0.3);
+    }
+    .unlock-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #f43f5e, #fb7185);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
+    }
+    .pass-err {
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      color: #fda4af;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* قلوب خفيفة بتطير وقت التشغيل */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 16px;
+      opacity: 0;
+      animation: floatUp 5s ease-in forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.75; }
+      100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 92%;
+      max-width: 400px;
+      background: rgba(24, 13, 18, 0.68);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 34px;
+      padding: 30px 26px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(253, 164, 175, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #fecdd3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .artwork-wrap {
+      position: relative;
+      width: 165px;
+      height: 165px;
+      margin: 0 auto 22px;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .playing .artwork-wrap {
+      transform: translateX(-25px);
+    }
+
+    .vinyl {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 149px;
+      height: 149px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 34%, rgba(255,255,255,0.06) 35%, transparent 36%, rgba(255,255,255,0.04) 50%, transparent 51%, rgba(255,255,255,0.05) 66%, transparent 67%),
+        conic-gradient(from 30deg, #111115, #3d3238, #0e0e12, #4a3b43, #111115);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.15);
+      opacity: 0;
+      transform: translateX(0px) scale(0.92) rotate(0deg);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .vinyl-label {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-image: url('https://i.ytimg.com/vi/hBmaUbcP3q0/hqdefault.jpg');
+      background-size: cover;
+      background-position: center;
+      border: 3px solid rgba(15, 10, 14, 0.9);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vinyl-label::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #14080c;
+      border: 2px solid rgba(255,255,255,0.35);
+    }
+    .playing .vinyl {
+      opacity: 1;
+      transform: translateX(56px) scale(1) rotate(0deg);
+      animation: spin 7s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: translateX(56px) scale(1) rotate(0deg); }
+      to { transform: translateX(56px) scale(1) rotate(360deg); }
+    }
+
+    .cover {
+      position: relative;
+      z-index: 2;
+      width: 165px;
+      height: 165px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      transition: box-shadow 1.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 1.15s ease;
+    }
+    .playing .cover {
+      border-color: rgba(253, 164, 175, 0.6);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        0 0 28px rgba(251, 113, 133, 0.6),
+        0 0 58px rgba(244, 63, 94, 0.35);
+    }
+
+    .song-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .artist {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 18px;
+    }
+
+    .visualizer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+    .bar {
+      width: 3.5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 99px;
+      transition: height 0.09s ease-out, background 0.3s ease;
+    }
+    .playing .bar {
+      background: linear-gradient(to top, #f43f5e, #fda4af);
+    }
+
+    .progress-area {
+      direction: ltr;
+      margin-bottom: 18px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #fb7185;
+      cursor: pointer;
+      height: 4px;
+    }
+    .times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      direction: ltr;
+      position: relative;
+      z-index: 20;
+    }
+    .btn-sec {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn-play {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: #14080c;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(251, 113, 133, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-play:active { transform: scale(0.92); }
+
+    .msg-trigger {
+      margin-top: 22px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(251, 113, 133, 0.12));
+      color: #ffe4e6;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.15);
+    }
+    .msg-trigger:hover {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(251, 113, 133, 0.2));
+      transform: translateY(-1px);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 4, 7, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .letter-box {
+      width: 100%;
+      max-width: 390px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(38, 18, 26, 0.94), rgba(20, 10, 14, 0.96));
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(244, 63, 94, 0.25);
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .letter-box {
+      transform: translateY(0) scale(1);
+    }
+    .letter-icon { font-size: 32px; margin-bottom: 8px; }
+    .letter-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fda4af;
+      margin-bottom: 14px;
+    }
+    .letter-body {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.92);
+      white-space: pre-line;
+      margin-bottom: 22px;
+    }
+    .close-letter {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      background: #fb7185;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fallback-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 12px;
+      color: #fda4af;
+    }
+    .fallback-box label {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 14px;
+      background: rgba(251, 113, 133, 0.25);
+      border-radius: 99px;
+      cursor: pointer;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- شاشة القفل بالباسورد السري -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">منعا للمتطفلين عملت دي ☺️</div>
+      <div class="lock-sub">تلميح: تاريخ عيد ميلادي أنا 😉</div>
+      <input type="text" class="pass-input" id="passInput" placeholder="يوم / شهر / سنة" autocomplete="off">
+      <button type="button" class="unlock-btn" id="unlockBtn">فتح الهدية ✨</button>
+      <div class="pass-err" id="passErr">الباسورد غلط، جربي تاني 💗</div>
+    </div>
+  </div>
+
+  <div class="bg-blur"></div>
+  <div class="bg-overlay"></div>
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <div class="card" id="card">
+    <div class="badge">A SPECIAL GIFT • FOR YOU</div>
+    <h1>HAPPY BIRTHDAY RORITY💗</h1>
+
+    <div class="artwork-wrap">
+      <div class="vinyl">
+        <div class="vinyl-label"></div>
+      </div>
+      <img class="cover" src="https://i.ytimg.com/vi/hBmaUbcP3q0/hqdefault.jpg" alt="Ahla Qarar">
+    </div>
+
+    <div class="song-title">Ahla Qarar - أحلى قرار</div>
+    <div class="artist">AMR GABER • FOR RORITY</div>
+
+    <div class="visualizer" id="visualizer"></div>
+
+    <div class="progress-area">
+      <input type="range" id="seek" value="0" min="0" max="100" step="0.1">
+      <div class="times">
+        <span id="cur">0:00</span>
+        <span id="dur">0:00</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn-sec" id="backBtn">-5s</button>
+      <button type="button" class="btn-play" id="playBtn">▶</button>
+      <button type="button" class="btn-sec" id="fwdBtn">+5s</button>
+    </div>
+
+    <button type="button" class="msg-trigger" id="openMsgBtn">افتحي رسالتك 💌</button>
+
+    <div class="fallback-box" id="fallback">
+      <div>لو الأغنية محملتش، اختارها من هنا:</div>
+      <label>
+        اختيار ملف song.mp3
+        <input type="file" id="fileInput" accept="audio/*" hidden>
+      </label>
+    </div>
+  </div>
+
+  <!-- نافذة رسالة عيد الميلاد -->
+  <div class="modal-backdrop" id="msgModal">
+    <div class="letter-box">
+      <div class="letter-icon">💗</div>
+      <div class="letter-title">كل سنة وإنتي طيبة يا Rority</div>
+      <div class="letter-body">
+        اكتب هنا رسالتك ليها براحتك...
+        كل سنة وإنتي أحلى حاجة حصلتلي، ووجودك في حياتي هو فعلاً أحلى قرار خدته.
+        يارب سنة جديدة مليانة فرحة ونجاح وكل اللي بتتمنيه! ✨
+      </div>
+      <button type="button" class="close-letter" id="closeMsgBtn">رجوع للأغنية 🎵</button>
+    </div>
+  </div>
+
+  <audio id="audio" src="song.mp3" preload="auto"></audio>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const card = document.getElementById('card');
+    const playBtn = document.getElementById('playBtn');
+    const backBtn = document.getElementById('backBtn');
+    const fwdBtn = document.getElementById('fwdBtn');
+    const seek = document.getElementById('seek');
+    const cur = document.getElementById('cur');
+    const dur = document.getElementById('dur');
+    const vis = document.getElementById('visualizer');
+    const fallback = document.getElementById('fallback');
+    const fileInput = document.getElementById('fileInput');
+    const openMsgBtn = document.getElementById('openMsgBtn');
+    const closeMsgBtn = document.getElementById('closeMsgBtn');
+    const msgModal = document.getElementById('msgModal');
+    const heartsLayer = document.getElementById('heartsLayer');
+
+    const lockScreen = document.getElementById('lockScreen');
+    const passInput = document.getElementById('passInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const passErr = document.getElementById('passErr');
+    const VALID_PASSWORDS = ['6/1/2008', '06/01/2008', '6/01/2008', '06/1/2008', '6-1-2008', '06-01-2008'];
+
+    function checkPass() {
+      const val = passInput.value.trim();
+      if (VALID_PASSWORDS.includes(val)) {
+        lockScreen.classList.add('unlocked');
+        setTimeout(() => lockScreen.style.display = 'none', 600);
+        if (audio.paused) playBtn.click();
+      } else {
+        passErr.style.display = 'block';
+      }
+    }
+    unlockBtn.addEventListener('click', checkPass);
+    passInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') checkPass(); });
+
+    const BAR_COUNT = 26;
+    const bars = [];
+    for (let i = 0; i < BAR_COUNT; i++) {
+      const b = document.createElement('div');
+      b.className = 'bar';
+      vis.appendChild(b);
+      bars.push(b);
+    }
+
+    function animateBars() {
+      if (!audio.paused && !audio.ended) {
+        const t = audio.currentTime;
+        const beat = Math.abs(Math.sin(t * 6.5)) * 0.65 + Math.abs(Math.sin(t * 13.2)) * 0.35;
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const centerDist = Math.abs(i - (BAR_COUNT - 1) / 2) / (BAR_COUNT / 2);
+          const wave = Math.sin(t * 9 + i * 0.7) * 0.5 + 0.5;
+          const envelope = 1 - centerDist * 0.65;
+          const height = 5 + Math.round((beat * 0.6 + wave * 0.4) * envelope * 25);
+          bars[i].style.height = height + 'px';
+        }
+      } else {
+        for (let i = 0; i < BAR_COUNT; i++) {
+          bars[i].style.height = '5px';
+        }
+      }
+      requestAnimationFrame(animateBars);
+    }
+    requestAnimationFrame(animateBars);
+
+    setInterval(() => {
+      if (!audio.paused && !audio.ended) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = Math.random() > 0.5 ? '💗' : '✨';
+        heart.style.left = (10 + Math.random() * 80) + 'vw';
+        heart.style.fontSize = (13 + Math.random() * 10) + 'px';
+        heartsLayer.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }, 900);
+
+    function fmt(s) {
+      if (!isFinite(s)) return '0:00';
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+
+    function setSlow() {
+      try {
+        audio.playbackRate = 0.94;
+        audio.defaultPlaybackRate = 0.94;
+        audio.preservesPitch = false;
+      } catch (e) {}
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      setSlow();
+      dur.textContent = fmt(audio.duration);
+      fallback.style.display = 'none';
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        seek.value = (audio.currentTime / audio.duration) * 100;
+        cur.textContent = fmt(audio.currentTime);
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      card.classList.remove('playing');
+      playBtn.textContent = '▶';
+    });
+
+    seek.addEventListener('input', () => {
+      if (audio.duration) {
+        audio.currentTime = (seek.value / 100) * audio.duration;
+      }
+    });
+
+    playBtn.addEventListener('click', () => {
+      setSlow();
+      if (audio.paused) {
+        audio.play().then(() => {
+          setSlow();
+          card.classList.add('playing');
+          playBtn.textContent = '❚❚';
+        }).catch((err) => {
+          alert('خطأ في التشغيل: ' + err.message);
+        });
+      } else {
+        audio.pause();
+        card.classList.remove('playing');
+        playBtn.textContent = '▶';
+      }
+    });
+
+    backBtn.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    });
+
+    fwdBtn.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        audio.src = URL.createObjectURL(file);
+        fallback.style.display = 'none';
+        playBtn.click();
+      }
+    });
+
+    openMsgBtn.addEventListener('click', () => {
+      msgModal.classList.add('open');
+      if (audio.paused) playBtn.click();
+    });
+
+    closeMsgBtn.addEventListener('click', () => {
+      msgModal.classList.remove('open');
+    });
+
+    msgModal.addEventListener('click', (e) => {
+      if (e.target === msgModal) msgModal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
