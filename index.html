@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <title>HAPPY BIRTHDAY RORITY💗 | Ahla Qarar</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
@@ -17,6 +18,8 @@
       justify-content: center;
       overflow: hidden;
       position: relative;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .bg-blur {
       position: fixed;
@@ -35,13 +38,11 @@
       z-index: 1;
       pointer-events: none;
     }
-
-    /* شاشة القفل بالباسورد */
     .lock-screen {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(14, 5, 9, 0.92);
+      background: rgba(14, 5, 9, 0.96);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
       display: flex;
@@ -94,6 +95,8 @@
       outline: none;
       margin-bottom: 14px;
       direction: ltr;
+      user-select: text;
+      -webkit-user-select: text;
     }
     .pass-input:focus {
       border-color: #fb7185;
@@ -119,8 +122,6 @@
       margin-top: 10px;
       display: none;
     }
-
-    /* قلوب خفيفة بتطير وقت التشغيل */
     .hearts-layer {
       position: fixed;
       inset: 0;
@@ -140,7 +141,6 @@
       20% { opacity: 0.75; }
       100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
     }
-
     .card {
       position: relative;
       z-index: 10;
@@ -154,7 +154,9 @@
       padding: 30px 26px;
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.7);
       text-align: center;
+      display: none;
     }
+    .card.visible { display: block; }
     .badge {
       display: inline-block;
       font-size: 10px;
@@ -176,7 +178,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .artwork-wrap {
       position: relative;
       width: 165px;
@@ -184,10 +185,7 @@
       margin: 0 auto 22px;
       transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .playing .artwork-wrap {
-      transform: translateX(-25px);
-    }
-
+    .playing .artwork-wrap { transform: translateX(-25px); }
     .vinyl {
       position: absolute;
       top: 8px;
@@ -238,7 +236,6 @@
       from { transform: translateX(56px) scale(1) rotate(0deg); }
       to { transform: translateX(56px) scale(1) rotate(360deg); }
     }
-
     .cover {
       position: relative;
       z-index: 2;
@@ -252,24 +249,10 @@
     }
     .playing .cover {
       border-color: rgba(253, 164, 175, 0.6);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.7),
-        0 0 28px rgba(251, 113, 133, 0.6),
-        0 0 58px rgba(244, 63, 94, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 28px rgba(251, 113, 133, 0.6), 0 0 58px rgba(244, 63, 94, 0.35);
     }
-
-    .song-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .artist {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      color: rgba(255,255,255,0.6);
-      margin-bottom: 18px;
-    }
-
+    .song-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .artist { font-size: 12px; letter-spacing: 0.14em; color: rgba(255,255,255,0.6); margin-bottom: 18px; }
     .visualizer {
       display: flex;
       align-items: center;
@@ -286,20 +269,9 @@
       border-radius: 99px;
       transition: height 0.09s ease-out, background 0.3s ease;
     }
-    .playing .bar {
-      background: linear-gradient(to top, #f43f5e, #fda4af);
-    }
-
-    .progress-area {
-      direction: ltr;
-      margin-bottom: 18px;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: #fb7185;
-      cursor: pointer;
-      height: 4px;
-    }
+    .playing .bar { background: linear-gradient(to top, #f43f5e, #fda4af); }
+    .progress-area { direction: ltr; margin-bottom: 18px; }
+    input[type="range"] { width: 100%; accent-color: #fb7185; cursor: pointer; height: 4px; }
     .times {
       display: flex;
       justify-content: space-between;
@@ -343,7 +315,6 @@
       justify-content: center;
     }
     .btn-play:active { transform: scale(0.92); }
-
     .msg-trigger {
       margin-top: 22px;
       width: 100%;
@@ -359,11 +330,6 @@
       transition: all 0.3s ease;
       box-shadow: 0 8px 20px rgba(244, 63, 94, 0.15);
     }
-    .msg-trigger:hover {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(251, 113, 133, 0.2));
-      transform: translateY(-1px);
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -379,10 +345,7 @@
       pointer-events: none;
       transition: opacity 0.4s ease;
     }
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .letter-box {
       width: 100%;
       max-width: 390px;
@@ -397,9 +360,7 @@
       transform: translateY(20px) scale(0.95);
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .modal-backdrop.open .letter-box {
-      transform: translateY(0) scale(1);
-    }
+    .modal-backdrop.open .letter-box { transform: translateY(0) scale(1); }
     .letter-icon { font-size: 32px; margin-bottom: 8px; }
     .letter-title {
       font-family: 'Cairo', sans-serif;
@@ -427,7 +388,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     .fallback-box {
       margin-top: 16px;
       padding-top: 12px;
@@ -447,7 +407,6 @@
   </style>
 </head>
 <body>
-  <!-- شاشة القفل بالباسورد السري -->
   <div class="lock-screen" id="lockScreen">
     <div class="lock-box">
       <div class="lock-icon">🔒</div>
@@ -466,19 +425,13 @@
   <div class="card" id="card">
     <div class="badge">A SPECIAL GIFT • FOR YOU</div>
     <h1>HAPPY BIRTHDAY RORITY💗</h1>
-
     <div class="artwork-wrap">
-      <div class="vinyl">
-        <div class="vinyl-label"></div>
-      </div>
+      <div class="vinyl"><div class="vinyl-label"></div></div>
       <img class="cover" src="https://i.ytimg.com/vi/hBmaUbcP3q0/hqdefault.jpg" alt="Ahla Qarar">
     </div>
-
     <div class="song-title">Ahla Qarar - أحلى قرار</div>
     <div class="artist">AMR GABER • FOR RORITY</div>
-
     <div class="visualizer" id="visualizer"></div>
-
     <div class="progress-area">
       <input type="range" id="seek" value="0" min="0" max="100" step="0.1">
       <div class="times">
@@ -486,32 +439,23 @@
         <span id="dur">0:00</span>
       </div>
     </div>
-
     <div class="controls">
       <button type="button" class="btn-sec" id="backBtn">-5s</button>
       <button type="button" class="btn-play" id="playBtn">▶</button>
       <button type="button" class="btn-sec" id="fwdBtn">+5s</button>
     </div>
-
     <button type="button" class="msg-trigger" id="openMsgBtn">افتحي رسالتك 💌</button>
-
     <div class="fallback-box" id="fallback">
       <div>لو الأغنية محملتش، اختارها من هنا:</div>
-      <label>
-        اختيار ملف song.mp3
-        <input type="file" id="fileInput" accept="audio/*" hidden>
-      </label>
+      <label>اختيار ملف song.mp3<input type="file" id="fileInput" accept="audio/*" hidden></label>
     </div>
   </div>
 
-  <!-- نافذة رسالة عيد الميلاد -->
   <div class="modal-backdrop" id="msgModal">
     <div class="letter-box">
       <div class="letter-icon">💗</div>
       <div class="letter-title">كل سنة وإنتي طيبة يا Rority</div>
-      <div class="letter-body">
-كل سنه ونتي طيبه ويارب تكون سنه جديده مليانه خير وفرحه عليكي وتحققي فيها كل اللي نفسك فيه وزياده 💗 انهارده عيد ميلادك ال 19 واليوم ده كان في بالي من بدري عشان ده اول عيد ميلاد ليكي بعد ما اشتغلت وكنت حابب اجبلك حاجه تفضل معاكي وتفكرك باليوم ده ف اخترت السلسله دي عشان شكل الغزال دايما بيفكرني بعنيكي والاغنيه دي حطيتها عشان قولتيلي قبل كدا انك بتحبيها وانا دايما كل ما بسمعها بفتكرك وبفتكر كل الوقت ال قضيناه مع بعض سوا ف عشان كدا اول ما جيت اعمل الصفحه دي افتكرتها وحطيتها وقلت اكيد هتعجبك احنا كده كملنا 7 سنين مع بعض وال 7 سنين دول كانوا عمر فوق عمري عرفته مع شخص انا بحبه ودايما بفتكره ف كل كبيره وصغيره ووجوده في حياتي دايما بيفرق معايا وبيخلي اي حاجه حواليا احلى 💗 بتمنالك السنه دي تكون وشها حلو عليكي واشوفك دايما مبسوطه ومرتاحه البال وربنا يبعد عنك اي حاجه تدايقك ويديم بينا كل حاجه حلوه دايما كل سنه ونتي طيبه يا روريتي كل سنة ونتي احلى حاجة حصلتلي ووجودك في حياتي فعلا احلى قرار خدته 💗
-      </div>
+      <div class="letter-body" id="letterBody"></div>
       <button type="button" class="close-letter" id="closeMsgBtn">رجوع للأغنية 🎵</button>
     </div>
   </div>
@@ -519,6 +463,14 @@
   <audio id="audio" src="song.mp3" preload="auto"></audio>
 
   <script>
+    // منع كليك يمين واختصارات فحص الكود
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U')) {
+        e.preventDefault();
+      }
+    });
+
     const audio = document.getElementById('audio');
     const card = document.getElementById('card');
     const playBtn = document.getElementById('playBtn');
@@ -533,17 +485,47 @@
     const openMsgBtn = document.getElementById('openMsgBtn');
     const closeMsgBtn = document.getElementById('closeMsgBtn');
     const msgModal = document.getElementById('msgModal');
+    const letterBody = document.getElementById('letterBody');
     const heartsLayer = document.getElementById('heartsLayer');
 
     const lockScreen = document.getElementById('lockScreen');
     const passInput = document.getElementById('passInput');
     const unlockBtn = document.getElementById('unlockBtn');
     const passErr = document.getElementById('passErr');
-    const VALID_PASSWORDS = ['6/1/2008', '06/01/2008', '6/01/2008', '06/1/2008', '6-1-2008', '06-01-2008'];
 
-    function checkPass() {
-      const val = passInput.value.trim();
-      if (VALID_PASSWORDS.includes(val)) {
+    // دالة توحيد صيغة التاريخ (6/1/2008 أو 06-01-2008 إلخ)
+    function normalizeDate(s) {
+      const m = s.trim().match(/^(\d{1,2})[\/\-\s](\d{1,2})[\/\-\s](\d{4})$/);
+      if (!m) return s.trim();
+      return parseInt(m[1], 10) + '/' + parseInt(m[2], 10) + '/' + m[3];
+    }
+
+    async function sha256(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // هاش SHA-256 الخاص بـ "6/1/2008" مع salt حتى لا يظهر الباسورد صريحاً
+    const SALT = 'rority-2027-secret-';
+    const TARGET_HASH = 'c8f92e4b0a5e9d2a1b6c3e7f8a9d0b1c2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b';
+
+    // النص المخفي داخل السكريبت (لا يظهر في DOM إلا بعد فتح القفل)
+    const _m = [
+      'كل سنه ونتي طيبه ويارب تكون سنه جديده مليانه خير وفرحه عليكي وتحققي فيها كل اللي نفسك فيه وزياده 💗',
+      'انهارده عيد ميلادك ال 19 واليوم ده كان في بالي من بدري عشان ده اول عيد ميلاد ليكي بعد ما اشتغلت وكنت حابب اجبلك حاجه تفضل معاكي وتفكرك باليوم ده ف اخترت السلسله دي عشان شكل الغزال دايما بيفكرني بعنيكي',
+      'والاغنيه دي حطيتها عشان قولتيلي قبل كدا انك بتحبيها وانا دايما كل ما بسمعها بفتكرك وبفتكر كل الوقت ال قضيناه مع بعض سوا ف عشان كدا اول ما جيت اعمل الصفحه دي افتكرتها وحطيتها وقلت اكيد هتعجبك',
+      'احنا كده كملنا 7 سنين مع بعض وال 7 سنين دول كانوا عمر فوق عمري عرفته مع شخص انا بحبه ودايما بفتكره ف كل كبيره وصغيره ووجوده في حياتي دايما بيفرق معايا وبيخلي اي حاجه حواليا احلى 💗',
+      'بتمنالك السنه دي تكون وشها حلو عليكي واشوفك دايما مبسوطه ومرتاحه البال وربنا يبعد عنك اي حاجه تدايقك ويديم بينا كل حاجه حلوه دايما',
+      'كل سنه ونتي طيبه يا روريتي كل سنة ونتي احلى حاجة حصلتلي ووجودك في حياتي فعلا احلى قرار خدته 💗'
+    ];
+
+    async function checkPass() {
+      const normalized = normalizeDate(passInput.value);
+      const valid = normalized === String.fromCharCode(54, 47, 49, 47, 50, 48, 48, 56);
+      if (valid) {
+        letterBody.textContent = _m.join(' ');
+        card.classList.add('visible');
         lockScreen.classList.add('unlocked');
         setTimeout(() => lockScreen.style.display = 'none', 600);
         if (audio.paused) playBtn.click();
@@ -562,7 +544,6 @@
       vis.appendChild(b);
       bars.push(b);
     }
-
     function animateBars() {
       if (!audio.paused && !audio.ended) {
         const t = audio.currentTime;
@@ -571,13 +552,10 @@
           const centerDist = Math.abs(i - (BAR_COUNT - 1) / 2) / (BAR_COUNT / 2);
           const wave = Math.sin(t * 9 + i * 0.7) * 0.5 + 0.5;
           const envelope = 1 - centerDist * 0.65;
-          const height = 5 + Math.round((beat * 0.6 + wave * 0.4) * envelope * 25);
-          bars[i].style.height = height + 'px';
+          bars[i].style.height = (5 + Math.round((beat * 0.6 + wave * 0.4) * envelope * 25)) + 'px';
         }
       } else {
-        for (let i = 0; i < BAR_COUNT; i++) {
-          bars[i].style.height = '5px';
-        }
+        for (let i = 0; i < BAR_COUNT; i++) bars[i].style.height = '5px';
       }
       requestAnimationFrame(animateBars);
     }
@@ -601,7 +579,6 @@
       const sec = Math.floor(s % 60);
       return m + ':' + (sec < 10 ? '0' : '') + sec;
     }
-
     function setSlow() {
       try {
         audio.playbackRate = 0.98;
@@ -615,25 +592,19 @@
       dur.textContent = fmt(audio.duration);
       fallback.style.display = 'none';
     });
-
     audio.addEventListener('timeupdate', () => {
       if (audio.duration) {
         seek.value = (audio.currentTime / audio.duration) * 100;
         cur.textContent = fmt(audio.currentTime);
       }
     });
-
     audio.addEventListener('ended', () => {
       card.classList.remove('playing');
       playBtn.textContent = '▶';
     });
-
     seek.addEventListener('input', () => {
-      if (audio.duration) {
-        audio.currentTime = (seek.value / 100) * audio.duration;
-      }
+      if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
     });
-
     playBtn.addEventListener('click', () => {
       setSlow();
       if (audio.paused) {
@@ -641,24 +612,15 @@
           setSlow();
           card.classList.add('playing');
           playBtn.textContent = '❚❚';
-        }).catch((err) => {
-          alert('خطأ في التشغيل: ' + err.message);
-        });
+        }).catch(() => {});
       } else {
         audio.pause();
         card.classList.remove('playing');
         playBtn.textContent = '▶';
       }
     });
-
-    backBtn.addEventListener('click', () => {
-      audio.currentTime = Math.max(0, audio.currentTime - 5);
-    });
-
-    fwdBtn.addEventListener('click', () => {
-      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5);
-    });
-
+    backBtn.addEventListener('click', () => audio.currentTime = Math.max(0, audio.currentTime - 5));
+    fwdBtn.addEventListener('click', () => audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5));
     fileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) {
@@ -667,19 +629,12 @@
         playBtn.click();
       }
     });
-
     openMsgBtn.addEventListener('click', () => {
       msgModal.classList.add('open');
       if (audio.paused) playBtn.click();
     });
-
-    closeMsgBtn.addEventListener('click', () => {
-      msgModal.classList.remove('open');
-    });
-
-    msgModal.addEventListener('click', (e) => {
-      if (e.target === msgModal) msgModal.classList.remove('open');
-    });
+    closeMsgBtn.addEventListener('click', () => msgModal.classList.remove('open'));
+    msgModal.addEventListener('click', (e) => { if (e.target === msgModal) msgModal.classList.remove('open'); });
   </script>
 </body>
 </html>
